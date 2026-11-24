@@ -1,0 +1,38 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Datasets, images and model weights (spec §13.3)
+data/
+datasets/
+runs/
+*.zip
+*.jpg
+*.jpeg
+*.png
+*.pt
+*.onnx
+
+# Local service data
+pgdata/
+minio-data/
+redis-data/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Node
+node_modules/
+dist/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
