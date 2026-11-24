@@ -9,6 +9,7 @@ Undergraduate research project (Iniciação Científica 2026.2).
 | Folder | Content |
 |---|---|
 | `ml/` | Crack classifier (YOLO, classification mode) trained on SDNET2018 |
+| `docs/` | Approved logical data model (`data-model.md`) |
 
 Backend (FastAPI), PWA (React + TypeScript) and Docker Compose come next.
 
