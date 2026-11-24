@@ -10,8 +10,9 @@ Undergraduate research project (Iniciação Científica 2026.2).
 |---|---|
 | `ml/` | Crack classifier (YOLO, classification mode) trained on SDNET2018 |
 | `docs/` | Approved logical data model (`data-model.md`) |
+| `backend/` | SQLAlchemy models of every table and Alembic setup (PostgreSQL 18) |
 
-Backend (FastAPI), PWA (React + TypeScript) and Docker Compose come next.
+API (FastAPI), PWA (React + TypeScript) and the other Compose services (MinIO, Redis) come next.
 
 ## Training the model
 

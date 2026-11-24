@@ -23,6 +23,7 @@ redis-data/
 __pycache__/
 *.py[cod]
 .venv/
+*.egg-info/
 venv/
 .ipynb_checkpoints/
 .pytest_cache/
