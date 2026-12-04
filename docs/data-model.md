@@ -447,7 +447,7 @@ No situation tested here contradicts the spec.
 
 ## 6. Decisions taken
 
-The spec does not decide these. The team chose them on 2026-11-24.
+The spec does not decide these. The team chose P1–P12 on 2026-11-24 P13–P29 on 2026-11-28 and P30–P32 on 2026-11-29. P18–P24 come from the team's prototype (screens O-05, O-06, P-03 to P-05, G-08, X-09/X-10); P25 and the reduced copy in P24 were decided on top of it.
 
 | # | Question | Decision |
 |---|---|---|
@@ -459,6 +459,30 @@ The spec does not decide these. The team chose them on 2026-11-24.
 | P6 | How long is a password recovery link valid? | 1 hour, single use. |
 | P7 | The user's name is not in the spec, only the e-mail. | Required `name` field. |
 | P8 | The spec says the backend validates cross-organization references. Should the database guarantee it too? | Yes, with the composite FKs in 3.7, 3.8 and 3.10. It is cheap and closes RNF-SEC-08 at the source. |
+| P9 | Who can send images to a project? | Any current member of the project, Responsável or Visualizador. An Admin without a role in the project cannot. |
+| P10 | Who can review occurrences? | The project's Responsável and any Admin. The Visualizador sees the queue but does not decide. |
+| P11 | What happens to an image sent while no model version is active? | It is accepted and stays `RECEIVED`, with no analysis. `python -m app.cli analyze-pending` (or `register-model --analyze-pending`) queues it once a version is active. |
+| P12 | Password recovery by e-mail (RF-AUTH-07)? | Postponed until there is an e-mail server. `password_reset_token` stays in the schema, with no endpoint yet. |
+| P13 | Who manages a project's team (add, change role, remove)? | The project's Responsável and any Admin. |
+| P14 | Who changes a project's status? | The project's Responsável and any Admin. |
+| P15 | Which status changes are allowed? | Active ↔ Archived; Active or Archived → Completed or Cancelled, which are final. |
+| P16 | Can an inactive user be reactivated? | Yes, by an Admin. Reactivation always issues a new temporary password that must be changed at the next login. |
+| P17 | Can someone leave an organization while still on one of its project teams? | No: they are removed from those teams first, so RN-PRJ-08 keeps holding after the fact. |
+| P18 | Who can reprocess an image? | The project's Responsável and any Admin. |
+| P19 | What does reprocessing do? | Adds a new `analysis` with the active version (`requested_by` filled). Earlier analyses stay, and human decisions are not changed. |
+| P20 | Can an image without its binary be reprocessed? | No. A deleted negative is reprocessed only after the same file is sent again (RN-AI-16). |
+| P21 | What happens when analyses of the same image disagree? | Both stay recorded. Divergence neither reopens the occurrence nor invalidates its review; a positive analysis on an image without an occurrence creates one (P1 still holds). |
+| P22 | What does a Completed or Cancelled project block? | New images, analyses, reprocessing and reviews (including corrections). It stays readable. |
+| P23 | Does activating a model version reprocess older images? | No. Only images never analyzed (`RECEIVED`) can be sent with `analyze-pending`. |
+| P24 | Can the original file be downloaded? | No one downloads it, Admin included. The screen gets a reduced copy (JPEG, at most 1280 px, upright, without EXIF), generated on each request; the original never leaves the server. The worker reads the original from storage. |
+| P25 | Can an image be reprocessed in an Archived project? | No. Archiving keeps reading and reviewing, but blocks reprocessing. |
+| P26 | Who manages the device inventory (register, credential, operational status, inactivate)? | Only Admin. The inventory belongs to the organization, outside any project (D-01). |
+| P27 | Who allocates, transfers and releases a device? | Admin and the Responsável of the target project; a transfer also needs the Responsável (or Admin) of the origin project, and releasing needs the current project's. |
+| P28 | Does `device` keep model and firmware (shown in the prototype, D-02)? | Not for now; nothing in the system uses them yet. |
+| P29 | Who publishes a new collection version? | The project's Responsável and any Admin, only while the project is Active. Every member can read the versions. |
+| P30 | How does a phone on the local network open the camera to act as a device (`/dispositivo`)? | The development server runs on HTTPS with a self-signed certificate (`@vitejs/plugin-basic-ssl`); the phone accepts the certificate warning once. |
+| P31 | Is an automatic capture outside the collection window accepted? | No. The API checks it against the collection version in force at `captured_at`, in the project's time zone; the window end is exclusive. |
+| P32 | Which time is an automatic capture's `captured_at`? | The one the device sends, with time zone (RN-IMG-08). More than 5 minutes in the future, or before the allocation in force, is refused. The image references the allocation in force; a device without one is refused (D-12, keeping those captures, comes later). |
 
 ---
 

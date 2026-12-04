@@ -6,7 +6,21 @@ dependencies = [
     "sqlalchemy>=2.0",
     "alembic>=1.13",
     "psycopg[binary]>=3.2",
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "python-multipart>=0.0.9",
+    "python-dotenv>=1.0",
+    "rq>=2.0",
+    "boto3>=1.35",
+    "pyjwt>=2.9",
+    "argon2-cffi>=23",
+    "pillow>=11",
+    "tzdata",  # time zones for zoneinfo on Windows
 ]
+
+[project.optional-dependencies]
+ml = ["ultralytics>=8.3"]  # worker only: brings PyTorch
+dev = ["pytest>=8", "httpx2"]
 
 [build-system]
 requires = ["setuptools>=69"]
@@ -14,3 +28,6 @@ build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
 include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

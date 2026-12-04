@@ -6,7 +6,7 @@ services:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     ports:
-      - "5432:5432"
+      - "${POSTGRES_PORT:-5432}:5432"  # change POSTGRES_PORT if a local PostgreSQL already uses 5432
     volumes:
       - pgdata:/var/lib/postgresql  # postgres:18 keeps its data in a versioned subfolder here
     healthcheck:
@@ -14,5 +14,28 @@ services:
       interval: 5s
       retries: 10
 
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"
+    volumes:
+      - redisdata:/data
+
+  # S3-compatible object storage. RustFS replaces MinIO, which stopped publishing its community images.
+  # Buckets: python -m app.cli init-storage
+  s3:
+    image: rustfs/rustfs:latest
+    environment:
+      RUSTFS_ACCESS_KEY: ${S3_ACCESS_KEY}
+      RUSTFS_SECRET_KEY: ${S3_SECRET_KEY}
+      RUSTFS_CONSOLE_ENABLE: "true"
+    ports:
+      - "9000:9000"  # S3 API
+      - "9001:9001"  # web console
+    volumes:
+      - s3data:/data
+
 volumes:
   pgdata:
+  redisdata:
+  s3data:

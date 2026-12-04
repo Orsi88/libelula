@@ -1,14 +1,13 @@
-import os
-
 from alembic import context
 from sqlalchemy import engine_from_config, pool
 
 import app.all_models  # noqa: F401  registers every table
+from app.config import settings
 from app.db import Base
 
 config = context.config
-# DATABASE_URL comes from the environment (.env), never from this repository
-config.set_main_option("sqlalchemy.url", os.environ["DATABASE_URL"].replace("%", "%%"))
+# DATABASE_URL comes from the environment or the repository's .env, never from this file
+config.set_main_option("sqlalchemy.url", settings().database_url.replace("%", "%%"))
 target_metadata = Base.metadata
 
 
